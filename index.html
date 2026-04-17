@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Select Institution</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: url("/static/background.png") no-repeat center center/cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Glass Card */
+.card {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(12px);
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    color: white;
+    width: 350px;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+select, button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 8px;
+    border: none;
+    font-size: 15px;
+}
+
+select {
+    background: rgba(255,255,255,0.9);
+}
+
+button {
+    background: #2a5298;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1e3c72;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Select Institution</h2>
+
+    <form action="/login" method="GET">
+        <select name="college" required>
+            <option value="">Choose Institution</option>
+            <option value="niet">NIET Greater Noida</option>
+            <option value="du">Delhi University</option>
+        </select>
+
+        <button type="submit">Continue</button>
+    </form>
+</div>
+
+</body>
+</html>

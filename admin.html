@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FMC Admin Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            padding: 40px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .high { color: red; font-weight: bold; }
+        .medium { color: orange; font-weight: bold; }
+        .low { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h2>All Submitted Complaints</h2>
+
+{% for c in complaints %}
+    <div class="card">
+        <p><strong>ID:</strong> {{ c.id }}</p>
+        <p><strong>Complaint:</strong> {{ c.text }}</p>
+        <p>
+            <strong>Severity:</strong> 
+            <span class="
+                {% if c.severity == 'High' %}high
+                {% elif c.severity == 'Medium' %}medium
+                {% else %}low
+                {% endif %}
+            ">
+                {{ c.severity }}
+            </span>
+        </p>
+        <p><strong>Confidence:</strong> {{ c.confidence }}%</p>
+        <p><strong>Status:</strong> {{ c.status }}</p>
+        <p><strong>Time:</strong> {{ c.timestamp }}</p>
+    </div>
+{% endfor %}
+
+</body>
+</html>

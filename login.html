@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 🔥 NIET Background */
+body.niet {
+    background: url("/static/niet.png") no-repeat center center/cover;
+}
+
+/* Default fallback */
+body.default {
+    background: linear-gradient(to right, #000428, #004e92);
+}
+
+/* Glass Card */
+.card {
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(12px);
+    padding: 40px;
+    border-radius: 15px;
+    color: white;
+    text-align: center;
+    width: 350px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #2a5298;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.error {
+    color: #ffb3b3;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<!-- 🔥 THIS LINE IS THE MOST IMPORTANT -->
+<body class="{{ college }}">
+
+<div class="card">
+    <h2>Login</h2>
+
+    <form method="POST">
+        <input type="email" name="email" placeholder="Enter Email" required>
+        <input type="password" name="password" placeholder="Enter Password" required>
+        <button type="submit">Login</button>
+    </form>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+</div>
+
+</body>
+</html>

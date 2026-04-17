@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Complaint</title>
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #1e3c72, #2a5298);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.card {
+    background: white;
+    padding: 30px;
+    width: 500px;
+    border-radius: 10px;
+}
+.high { color:red; }
+.medium { color:orange; }
+.low { color:green; }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Submit Complaint</h2>
+
+<form method="POST">
+<textarea name="complaint" rows="5" style="width:100%;" required></textarea><br><br>
+<button>Submit</button>
+</form>
+
+{% if prediction %}
+<p class="{{prediction|lower}}">
+    {{ prediction }} ({{ confidence }}%)
+</p>
+{% endif %}
+
+<br>
+<a href="/admin">Admin</a>
+
+</div>
+
+</body>
+</html>
